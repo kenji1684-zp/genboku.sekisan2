@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>フェンス積算シミュレーション</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>フェンス積算シミュレーション</h1>
+        <p>フェンスの長さや種類を入力して概算費用を自動計算します。</p>
+    </header>
+
+    <main class="container">
+        <section class="panel">
+            <h2>条件入力</h2>
+            <form id="fence-form">
+                <div class="form-row">
+                    <label for="fence-type">フェンスタイプ</label>
+                    <select id="fence-type" name="fence-type">
+                        <option value="standard">標準フェンス</option>
+                        <option value="high">ハイタイプフェンス</option>
+                        <option value="wire">メッシュフェンス</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label for="height">高さ（mm）</label>
+                    <select id="height" name="height">
+                        <option value="600">600</option>
+                        <option value="800">800</option>
+                        <option value="1000" selected>1000</option>
+                        <option value="1200">1200</option>
+                        <option value="1500">1500</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label for="length">フェンス延長（m）</label>
+                    <input type="number" id="length" name="length" min="0" step="0.1" value="10">
+                </div>
+
+                <div class="form-row">
+                    <label for="post-span">柱ピッチ（m）</label>
+                    <input type="number" id="post-span" name="post-span" min="0.3" step="0.1" value="2">
+                </div>
+
+                <div class="form-row form-row-inline">
+                    <label>
+                        <input type="checkbox" id="include-end-posts" checked>
+                        両端の柱を含める
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label for="unit-labor">施工費（1mあたり / 円）</label>
+                    <input type="number" id="unit-labor" name="unit-labor" min="0" step="100" value="3000">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="calc-button">計算する</button>
+                    <button type="reset" id="reset-button">リセット</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>計算結果</h2>
+            <div id="result-summary" class="result-summary">
+                入力して「計算する」ボタンを押してください。
+            </div>
+
+            <div class="result-tables" id="result-tables" hidden>
+                <h3>数量内訳</h3>
+                <table class="result-table">
+                    <thead>
+                        <tr>
+                            <th>項目</th>
+                            <th>数量</th>
+                            <th>単位</th>
+                        </tr>
+                    </thead>
+                    <tbody id="qty-body">
+                        <!-- JSで挿入 -->
+                    </tbody>
+                </table>
+
+                <h3>金額内訳</h3>
+                <table class="result-table">
+                    <thead>
+                        <tr>
+                            <th>項目</th>
+                            <th>単価（円）</th>
+                            <th>数量</th>
+                            <th>金額（円）</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cost-body">
+                        <!-- JSで挿入 -->
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="3">小計</th>
+                            <th id="subtotal-cell"></th>
+                        </tr>
+                        <tr>
+                            <th colspan="3">消費税（10%）</th>
+                            <th id="tax-cell"></th>
+                        </tr>
+                        <tr>
+                            <th colspan="3">合計（税込）</th>
+                            <th id="total-cell"></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <small>※このシミュレーションは概算です。正式なお見積りは担当者へご依頼ください。</small>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

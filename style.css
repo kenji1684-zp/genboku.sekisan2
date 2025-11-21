@@ -1,0 +1,200 @@
+/* リセット・基本 */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "ヒラギノ角ゴ ProN W3", "Hiragino Kaku Gothic ProN", "メイリオ",
+        Meiryo, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f7;
+}
+
+/* ヘッダー */
+.site-header {
+    background: linear-gradient(135deg, #0066cc, #00a0c6);
+    color: #fff;
+    padding: 1.5rem 1rem;
+    text-align: center;
+}
+
+.site-header h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.6rem;
+}
+
+.site-header p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* 全体レイアウト */
+.container {
+    max-width: 1100px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 1.2fr 1.5fr;
+    gap: 1.5rem;
+}
+
+.panel {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.panel h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    border-left: 4px solid #0066cc;
+    padding-left: 0.5rem;
+}
+
+/* フォーム */
+.form-row {
+    margin-bottom: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-row-inline {
+    flex-direction: row;
+    align-items: center;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #444;
+}
+
+input[type="number"],
+select {
+    padding: 0.4rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+    max-width: 220px;
+}
+
+input[type="number"]:focus,
+select:focus {
+    border-color: #0066cc;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.1rem;
+}
+
+button {
+    border: none;
+    border-radius: 4px;
+    padding: 0.5rem 1.4rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.2s ease;
+}
+
+#calc-button {
+    background-color: #0066cc;
+    color: #fff;
+    box-shadow: 0 3px 6px rgba(0, 102, 204, 0.35);
+}
+
+#calc-button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+#reset-button {
+    background-color: #ddd;
+    color: #333;
+}
+
+#reset-button:hover {
+    background-color: #ccc;
+}
+
+/* 結果表示 */
+.result-summary {
+    font-size: 0.95rem;
+    background-color: #f0f6ff;
+    border-left: 4px solid #0066cc;
+    padding: 0.75rem 0.8rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.result-tables h3 {
+    font-size: 1rem;
+    margin: 1.2rem 0 0.4rem;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+}
+
+.result-table th,
+.result-table td {
+    border: 1px solid #ddd;
+    padding: 0.35rem 0.4rem;
+    text-align: right;
+}
+
+.result-table th:first-child,
+.result-table td:first-child {
+    text-align: left;
+}
+
+.result-table thead {
+    background-color: #f3f6f9;
+}
+
+.result-table tfoot th {
+    background-color: #f9fafb;
+    font-weight: 700;
+}
+
+/* フッター */
+.site-footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 1rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    button {
+        width: 100%;
+        text-align: center;
+    }
+}
